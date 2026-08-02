@@ -1,0 +1,2050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT Support — Apply Kit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #0a1628;
+      --glass: rgba(255, 255, 255, 0.07);
+      --glass-border: rgba(255, 255, 255, 0.18);
+      --text: #e8f1ff;
+      --text-muted: #9bb0cc;
+      --accent: #3ecfb4;
+      --accent-2: #5bb8ff;
+      --warn: #f0c674;
+      --hot: #ff8a6a;
+      --good: #6ee7a8;
+      --shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+      --radius: 18px;
+      --font: "Outfit", system-ui, sans-serif;
+      --display: "Fraunces", Georgia, serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      color: var(--text);
+      background: var(--bg-deep);
+      min-height: 100vh;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    .bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse 80% 50% at 10% -10%, rgba(62, 207, 180, 0.28), transparent 55%),
+        radial-gradient(ellipse 60% 40% at 90% 10%, rgba(91, 184, 255, 0.22), transparent 50%),
+        radial-gradient(ellipse 50% 50% at 50% 100%, rgba(15, 80, 120, 0.45), transparent 60%),
+        linear-gradient(165deg, #07101c 0%, #0d1f38 45%, #0a1830 100%);
+    }
+
+    .bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: -1;
+      animation: float 18s ease-in-out infinite;
+    }
+    .orb-1 { width: 420px; height: 420px; background: rgba(62, 207, 180, 0.18); top: 12%; left: -8%; }
+    .orb-2 { width: 360px; height: 360px; background: rgba(91, 184, 255, 0.15); top: 50%; right: -6%; animation-delay: -6s; }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(30px, -40px); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 18px 72px; }
+
+    .glass {
+      background: var(--glass);
+      backdrop-filter: blur(18px) saturate(1.4);
+      -webkit-backdrop-filter: blur(18px) saturate(1.4);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    header.top {
+      padding: 22px 24px;
+      margin-bottom: 16px;
+      animation: fadeUp 0.5s ease both;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header.top h1 {
+      font-family: var(--display);
+      font-size: clamp(1.45rem, 3vw, 1.9rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    header.top h1 span {
+      display: block;
+      font-family: var(--font);
+      font-size: 0.55em;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    header.top p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      max-width: 420px;
+    }
+
+    .progress-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+      animation: fadeUp 0.5s 0.05s ease both;
+    }
+
+    .pstat {
+      padding: 14px 16px;
+      text-align: left;
+    }
+
+    .pstat b {
+      display: block;
+      font-family: var(--display);
+      font-size: 1.45rem;
+      color: var(--accent);
+      line-height: 1.15;
+    }
+
+    .pstat span { font-size: 0.78rem; color: var(--text-muted); }
+
+    nav.tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px;
+      margin-bottom: 18px;
+      position: sticky;
+      top: 10px;
+      z-index: 40;
+      animation: fadeUp 0.5s 0.08s ease both;
+    }
+
+    .tab {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font);
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 9px 15px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tab:hover { color: var(--text); background: rgba(255,255,255,0.06); }
+    .tab.active {
+      color: #062018;
+      background: linear-gradient(135deg, var(--accent), #2eb89f);
+      box-shadow: 0 4px 18px rgba(62, 207, 180, 0.3);
+    }
+
+    .panel { display: none; animation: fadeUp 0.35s ease both; }
+    .panel.active { display: block; }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 14px;
+    }
+    .section-head h2 {
+      font-family: var(--display);
+      font-size: 1.45rem;
+    }
+    .section-head p { color: var(--text-muted); font-size: 0.9rem; max-width: 520px; }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .filter-btn, .status-btn {
+      appearance: none;
+      border: 1px solid var(--glass-border);
+      background: rgba(255,255,255,0.04);
+      color: var(--text-muted);
+      font-family: var(--font);
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .filter-btn:hover, .status-btn:hover { border-color: rgba(62, 207, 180, 0.4); color: var(--text); }
+    .filter-btn.on, .status-btn.on {
+      background: rgba(62, 207, 180, 0.18);
+      border-color: rgba(62, 207, 180, 0.45);
+      color: var(--accent);
+    }
+
+    .search {
+      flex: 1;
+      min-width: 180px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .search:focus { border-color: rgba(62, 207, 180, 0.5); }
+
+    .jobs-grid { display: flex; flex-direction: column; gap: 12px; }
+
+    .job { overflow: hidden; transition: border-color 0.2s ease; }
+    .job:hover { border-color: rgba(62, 207, 180, 0.3); }
+    .job.is-applied { border-color: rgba(110, 231, 168, 0.35); }
+    .job.is-skipped { opacity: 0.55; }
+
+    .job-head {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      padding: 16px 18px;
+      cursor: pointer;
+      list-style: none;
+    }
+    .job-head::-webkit-details-marker { display: none; }
+
+    .job-title { font-size: 1.05rem; font-weight: 600; margin-bottom: 2px; }
+    .job-company { color: var(--accent-2); font-size: 0.88rem; font-weight: 500; }
+
+    .job-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+
+    .tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.08);
+      color: var(--text-muted);
+    }
+    .tag.tier1 { background: rgba(110, 231, 168, 0.18); color: var(--good); }
+    .tag.tier2 { background: rgba(91, 184, 255, 0.18); color: var(--accent-2); }
+    .tag.tier3 { background: rgba(240, 198, 116, 0.18); color: var(--warn); }
+    .tag.remote { background: rgba(62, 207, 180, 0.15); color: var(--accent); }
+    .tag.hybrid { background: rgba(91, 184, 255, 0.12); color: #9fd0ff; }
+    .tag.onsite { background: rgba(255, 138, 106, 0.15); color: var(--hot); }
+    .tag.status-applied { background: rgba(110, 231, 168, 0.22); color: var(--good); }
+    .tag.status-skipped { background: rgba(255,255,255,0.08); color: var(--text-muted); }
+
+    .job-side {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .fit {
+      font-family: var(--display);
+      font-size: 1.25rem;
+      color: var(--accent);
+    }
+    .fit small {
+      display: block;
+      font-family: var(--font);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .chev {
+      width: 26px; height: 26px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.06);
+      display: grid;
+      place-items: center;
+      transition: transform 0.25s ease;
+      font-size: 0.85rem;
+    }
+    details[open] .chev { transform: rotate(180deg); }
+
+    .job-body {
+      padding: 0 18px 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 14px;
+    }
+
+    .cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .block {
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .block h4 {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 8px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .block ul { margin: 0; padding-left: 17px; color: var(--text-muted); font-size: 0.86rem; }
+    .block li { margin-bottom: 5px; }
+
+    .cv-box {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, rgba(62, 207, 180, 0.1), rgba(91, 184, 255, 0.08));
+      border: 1px solid rgba(62, 207, 180, 0.25);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .cv-box h4 {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .cv-box p { color: var(--text-muted); font-size: 0.88rem; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; align-items: center; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-family: var(--font);
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #2eb89f);
+      color: #062018;
+      box-shadow: 0 4px 16px rgba(62, 207, 180, 0.28);
+    }
+    .btn-ghost {
+      background: rgba(255,255,255,0.08);
+      color: var(--text);
+      border: 1px solid var(--glass-border);
+    }
+    .btn-sm { padding: 4px 10px; font-size: 0.72rem; font-weight: 600; }
+
+    .salary { font-size: 0.84rem; color: var(--warn); font-weight: 500; }
+    .empty { text-align: center; padding: 40px 16px; color: var(--text-muted); }
+
+    .warn-note {
+      font-size: 0.8rem;
+      color: var(--warn);
+      background: rgba(240, 198, 116, 0.1);
+      border: 1px solid rgba(240, 198, 116, 0.22);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+    }
+
+    /* Checklist / checklist cards */
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px;
+    }
+
+    .check-card {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .check-card.done { border-color: rgba(110, 231, 168, 0.35); }
+
+    .check-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .check-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-card h3 { font-size: 0.98rem; }
+    .check-card p { color: var(--text-muted); font-size: 0.84rem; }
+    .check-card .how {
+      font-size: 0.8rem;
+      color: var(--accent);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 10px;
+    }
+
+    .prio {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 5px;
+      margin-bottom: 6px;
+      width: fit-content;
+    }
+    .prio.high { background: rgba(255, 138, 106, 0.2); color: var(--hot); }
+    .prio.med { background: rgba(240, 198, 116, 0.2); color: var(--warn); }
+    .prio.low { background: rgba(91, 184, 255, 0.18); color: var(--accent-2); }
+    .prio.have { background: rgba(110, 231, 168, 0.18); color: var(--good); }
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 12px;
+    }
+
+    .cert {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cert.done { border-color: rgba(110, 231, 168, 0.35); }
+    .cert-rank {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .cert h3 { font-size: 1.05rem; }
+    .cert p { color: var(--text-muted); font-size: 0.84rem; flex: 1; }
+    .cert .note {
+      font-size: 0.78rem;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(0,0,0,0.25);
+      color: var(--warn);
+      border: 1px solid rgba(240, 198, 116, 0.2);
+    }
+
+    .board {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .board-card { padding: 18px; }
+    .board-card h3 {
+      font-family: var(--display);
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+    .board-card ul {
+      padding-left: 17px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+    .board-card li { margin-bottom: 7px; }
+
+    .kw {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .kw button {
+      appearance: none;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.05);
+      color: var(--text-muted);
+      font-family: var(--font);
+      font-size: 0.75rem;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .kw button:hover { color: var(--accent); border-color: rgba(62, 207, 180, 0.4); }
+
+    .markets {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .market {
+      text-align: center;
+      padding: 12px 6px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .market .flag { font-size: 1.25rem; }
+    .market .name { font-size: 0.75rem; font-weight: 600; margin-top: 2px; }
+    .market .ord { font-size: 0.68rem; color: var(--accent); margin-top: 3px; }
+
+    .copy-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(10, 30, 28, 0.95);
+      border: 1px solid rgba(62, 207, 180, 0.4);
+      color: var(--accent);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+    }
+    .copy-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .cv-block { margin-bottom: 12px; }
+    .cv-block .block { position: relative; }
+
+    footer {
+      margin-top: 36px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      padding: 16px;
+    }
+
+    @media (max-width: 860px) {
+      .progress-row { grid-template-columns: repeat(2, 1fr); }
+      .cols, .board { grid-template-columns: 1fr; }
+      .markets { grid-template-columns: repeat(3, 1fr); }
+      .job-head { grid-template-columns: 1fr; }
+      .job-side {
+        flex-direction: row;
+        width: 100%;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+    @media (max-width: 520px) {
+      .markets { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <div class="wrap">
+    <header class="top glass">
+      <div>
+        <h1>
+          <span>Private apply kit</span>
+          Job applications
+        </h1>
+      </div>
+      <p>Track openings, tailor the CV per role, tick off skills &amp; certs. Progress saves in this browser.</p>
+    </header>
+
+    <div class="progress-row">
+      <div class="pstat glass"><b id="statJobs">0</b><span>jobs listed</span></div>
+      <div class="pstat glass"><b id="statApplied">0</b><span>marked applied</span></div>
+      <div class="pstat glass"><b id="statSkills">0</b><span>skills checked</span></div>
+      <div class="pstat glass"><b id="statCerts">0</b><span>certs started / done</span></div>
+    </div>
+
+    <nav class="tabs glass" role="tablist">
+      <button class="tab active" data-panel="jobs">Jobs</button>
+      <button class="tab" data-panel="checklist">Before you apply</button>
+      <button class="tab" data-panel="skills">Skills</button>
+      <button class="tab" data-panel="certs">Certs</button>
+      <button class="tab" data-panel="cv">CV text</button>
+      <button class="tab" data-panel="search">Search terms</button>
+    </nav>
+
+    <!-- JOBS -->
+    <section id="jobs" class="panel active">
+      <div class="section-head">
+        <div>
+          <h2>Openings</h2>
+          <p>Expand a job → copy the CV tweaks → mark Applied when sent. Filter by country or status.</p>
+        </div>
+      </div>
+      <div class="filters" id="jobFilters">
+        <input class="search" id="jobSearch" type="search" placeholder="Search title, company, skill…" />
+        <button class="filter-btn on" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="todo">To do</button>
+        <button class="filter-btn" data-filter="applied">Applied</button>
+        <button class="filter-btn" data-filter="SA">🇸🇦 Saudi</button>
+        <button class="filter-btn" data-filter="AE">🇦🇪 UAE</button>
+        <button class="filter-btn" data-filter="OM">🇴🇲 Oman</button>
+        <button class="filter-btn" data-filter="QA">🇶🇦 Qatar</button>
+        <button class="filter-btn" data-filter="KW">🇰🇼 Kuwait</button>
+        <button class="filter-btn" data-filter="remote">Remote / Hybrid</button>
+        <button class="filter-btn" data-filter="tier1">Best fit</button>
+      </div>
+      <div class="jobs-grid" id="jobsGrid"></div>
+      <p class="empty" id="jobsEmpty" hidden>Nothing matches these filters.</p>
+    </section>
+
+    <!-- CHECKLIST -->
+    <section id="checklist" class="panel">
+      <div class="section-head">
+        <div>
+          <h2>Before you apply</h2>
+          <p>Do these once (or keep them updated). Check off as you go — saved locally.</p>
+        </div>
+      </div>
+      <div class="board">
+        <div class="board-card glass">
+          <h3>CV prep</h3>
+          <div class="check-grid" id="prepChecks" style="grid-template-columns:1fr;"></div>
+        </div>
+        <div class="board-card glass">
+          <h3>Where to prioritize</h3>
+          <p style="color:var(--text-muted);font-size:0.88rem;margin-bottom:4px;">Onsite &amp; hybrid first. Remote Help Desk is secondary. Skip software-dev titles.</p>
+          <div class="markets">
+            <div class="market"><div class="flag">🇸🇦</div><div class="name">Saudi</div><div class="ord">1st</div></div>
+            <div class="market"><div class="flag">🇦🇪</div><div class="name">UAE</div><div class="ord">2nd</div></div>
+            <div class="market"><div class="flag">🇴🇲</div><div class="name">Oman</div><div class="ord">3rd</div></div>
+            <div class="market"><div class="flag">🇶🇦</div><div class="name">Qatar</div><div class="ord">4th</div></div>
+            <div class="market"><div class="flag">🇰🇼</div><div class="name">Kuwait</div><div class="ord">5th</div></div>
+          </div>
+          <p style="color:var(--text-muted);font-size:0.82rem;margin-top:14px;">Boards: LinkedIn, Bayt, GulfTalent, Naukri Gulf, Indeed.</p>
+        </div>
+      </div>
+      <div class="board-card glass">
+        <h3>Titles to skip</h3>
+        <p style="color:var(--text-muted);font-size:0.88rem;">Software Engineer · Backend / Frontend / Full Stack · Data Scientist · ML Engineer · DevOps · Senior Network Engineer — experience path is support, not those roles.</p>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="panel">
+      <div class="section-head">
+        <div>
+          <h2>Skills to work on</h2>
+          <p>Learn, verify, or move higher on the CV. Check when done or “good enough to list”.</p>
+        </div>
+      </div>
+      <div class="check-grid" id="skillsGrid"></div>
+    </section>
+
+    <!-- CERTS -->
+    <section id="certs" class="panel">
+      <div class="section-head">
+        <div>
+          <h2>Certifications</h2>
+          <p>Start with Priority 1. Mark “in progress” once enrolled so you can put it on the CV.</p>
+        </div>
+      </div>
+      <div class="cert-grid" id="certsGrid"></div>
+    </section>
+
+    <!-- CV -->
+    <section id="cv" class="panel">
+      <div class="section-head">
+        <div>
+          <h2>CV text (copy &amp; paste)</h2>
+          <p>Base version. For each application, also use the per-job tweaks under Jobs.</p>
+        </div>
+      </div>
+      <div class="glass" style="padding:22px;" id="cvRoot"></div>
+    </section>
+
+    <!-- SEARCH -->
+    <section id="search" class="panel">
+      <div class="section-head">
+        <div>
+          <h2>Search terms</h2>
+          <p>Click a term to copy it, then paste into LinkedIn / Bayt / Indeed / GulfTalent / Naukri Gulf.</p>
+        </div>
+      </div>
+      <div class="board-card glass">
+        <h3>Job titles</h3>
+        <div class="kw" id="searchKeywords"></div>
+      </div>
+    </section>
+
+    <footer>Links last checked Aug 2026 · Listings expire fast — reopen the URL before applying · Status stored only in this browser (localStorage)</footer>
+  </div>
+
+  <div class="copy-toast" id="toast">Copied</div>
+
+  <script>
+    const STORE_KEY = "ammar-apply-kit-v1";
+
+    function loadStore() {
+      try {
+        return JSON.parse(localStorage.getItem(STORE_KEY)) || {};
+      } catch {
+        return {};
+      }
+    }
+    function saveStore(data) {
+      localStorage.setItem(STORE_KEY, JSON.stringify(data));
+    }
+    let store = loadStore();
+    if (!store.jobs) store.jobs = {};
+    if (!store.skills) store.skills = {};
+    if (!store.certs) store.certs = {};
+    if (!store.prep) store.prep = {};
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.remove("show"), 1600);
+    }
+
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        toast("Copied");
+      } catch {
+        toast("Copy failed — select manually");
+      }
+    }
+
+    const JOBS = [
+      {
+        id: "taqeef",
+        title: "IT Support Engineer",
+        company: "Taqeef",
+        country: "AE",
+        city: "Dubai, UAE",
+        work: "onsite",
+        tier: 1,
+        fit: 95,
+        salary: "From AED 8,500/mo",
+        url: "https://newgulfcareers.com/job/it-support-engineer-23/",
+        searchUrl: "https://ae.indeed.com/jobs?q=IT+Support+Engineer+Taqeef&l=Dubai",
+        note: "Needs 5+ years Help Desk, hardware/software/network troubleshooting, asset management. Arabic useful.",
+        warn: null,
+        headline: "IT Support Engineer / Help Desk — 8+ years Windows desktop support · Hardware & peripherals · Remote tools (TeamViewer, AnyDesk) · Arabic & English",
+        cv: [
+          "Target title: IT Support Engineer / Help Desk.",
+          "Lead summary with 8+ years Help Desk + Arabic/English.",
+          "Bullet: Acted as Help Desk; resolved hardware, software, and peripheral issues.",
+          "Bullet: Maintained IT asset lists and redeployed PCs.",
+          "Bullet: Trained end users on basic troubleshooting.",
+          "Put MS Office high; move programming to the bottom or remove."
+        ],
+        gaps: [
+          "Active Directory & virtualization basics — learn and list only if true.",
+          "Ticketing system practice (Jira / ManageEngine free trial).",
+          "Light Network+ study for servers/routing wording."
+        ]
+      },
+      {
+        id: "rostamani",
+        title: "IT Support & Helpdesk Engineer",
+        company: "AL Rostamani Group",
+        country: "AE",
+        city: "Dubai, UAE",
+        work: "hybrid",
+        tier: 1,
+        fit: 88,
+        salary: null,
+        url: "https://careers.alrostamanigroup.ae/job/Dubai-IT-Support-Engineer-%28UAE-National%29/1410474500/",
+        searchUrl: "https://ae.indeed.com/jobs?q=IT+Support+AL+Rostamani&l=Dubai",
+        note: "L1/L2 desktop, printers, remote/onsite, software install.",
+        warn: "Some postings prefer UAE Nationals — check eligibility before spending time.",
+        headline: "IT Support / Helpdesk Engineer — L1/L2 desktop · Printers & peripherals · Remote & onsite resolution · TeamViewer / AnyDesk",
+        cv: [
+          "Emphasize L1/L2 desktop + remote resolution (name TeamViewer/AnyDesk).",
+          "Highlight printers, scanners, peripherals.",
+          "Add bullet: escalated incidents and documented resolutions.",
+          "If no ManageEngine yet: practice a free trial before applying."
+        ],
+        gaps: [
+          "Active Directory & Exchange familiarity.",
+          "ITIL overview videos (Foundation later).",
+          "Confirm nationality/visa requirements."
+        ]
+      },
+      {
+        id: "vaporvm",
+        title: "IT Support Engineer (NOC L1)",
+        company: "VaporVM",
+        country: "AE",
+        city: "Dubai, UAE",
+        work: "onsite",
+        tier: 2,
+        fit: 82,
+        salary: null,
+        url: "https://jobxdubai.com/jobs/li-4442211314-it-support-engineer-noc-l1",
+        searchUrl: "https://ae.indeed.com/jobs?q=IT+Support+VaporVM&l=Dubai",
+        note: "L1 support, ticketing, network/desktop. Arabic often mandatory.",
+        warn: null,
+        headline: "IT Support Engineer L1 — Incident logging & resolution · Desktop & network troubleshooting · Arabic (native) · English",
+        cv: [
+          "Frame store/freelance work as L1 incident logging, prioritization, resolution.",
+          "Languages: Arabic native; English comprehension & writing.",
+          "Mention readiness for ITSM tools (ServiceNow / Remedy).",
+          "Bullet: escalated complex issues to L2/L3 when needed."
+        ],
+        gaps: [
+          "ITSM intro (ServiceNow / BMC).",
+          "NOC monitoring tools (Zabbix / PRTG demos).",
+          "Optional light Linux."
+        ]
+      },
+      {
+        id: "zahr",
+        title: "IT Support Engineer",
+        company: "Zahr Freighters",
+        country: "AE",
+        city: "Dubai, UAE",
+        work: "onsite",
+        tier: 1,
+        fit: 92,
+        salary: "AED 12,000–18,000/mo (listed)",
+        url: "https://jobxdubai.com/jobs/li-4443301921-it-support-engineer",
+        searchUrl: "https://ae.indeed.com/jobs?q=IT+Support+Engineer+Zahr+Freighters&l=Dubai",
+        note: "Hardware install, remote + onsite, LAN/Wi-Fi, printers, inventory, antivirus.",
+        warn: null,
+        headline: "IT Support Engineer — PC/laptop/printer setup · Remote & onsite troubleshooting · Inventory & documentation · Windows / networking basics",
+        cv: [
+          "Lead with hardware install/config for PCs, laptops, printers.",
+          "Remote + onsite diagnosis; inventory from TechnoLife.",
+          "Include Global Surveys logistics briefly (freight-company context).",
+          "Mention antivirus, OS updates, backup awareness if accurate."
+        ],
+        gaps: [
+          "AD, VPN, LAN/WAN vocabulary (Network+ basics).",
+          "Microsoft 365 familiarity.",
+          "A+ / Network+ / Microsoft certs are listed as an advantage."
+        ]
+      },
+      {
+        id: "staffconnect-riyadh",
+        title: "IT Support Engineer (Onsite)",
+        company: "Staff Connect / Regional IT",
+        country: "SA",
+        city: "Riyadh, Saudi Arabia",
+        work: "onsite",
+        tier: 1,
+        fit: 94,
+        salary: null,
+        url: "https://www.staffconnect.ae/job/it-support-engineer-onsite-role/",
+        searchUrl: "https://www.naukrigulf.com/it-support-jobs-in-riyadh",
+        note: "L1/L2 end-user support, printers, M365 (Outlook/Teams/OneDrive), remote tools, ticketing. Sun–Thu.",
+        warn: null,
+        headline: "IT Support Engineer — End-user / desktop · Windows · Microsoft 365 apps · Peripherals · Remote support tools",
+        cv: [
+          "Title: IT Support Engineer – End User / Desktop.",
+          "Deep MS Office; add Teams/Outlook if used.",
+          "Password resets, account access, docking/peripherals wording.",
+          "Bullet: coordinated with remote/regional IT on escalations."
+        ],
+        gaps: [
+          "M365 apps support (Teams, OneDrive, SharePoint basics).",
+          "Corporate ticketing habits.",
+          "Spoken English interview practice."
+        ]
+      },
+      {
+        id: "sa-service-desk",
+        title: "IT Service Desk Specialist",
+        company: "Board search · Riyadh",
+        country: "SA",
+        city: "Riyadh, Saudi Arabia",
+        work: "hybrid",
+        tier: 1,
+        fit: 93,
+        salary: null,
+        url: "https://www.naukrigulf.com/it-technical-support-jobs-in-saudi-arabia",
+        searchUrl: "https://www.naukrigulf.com/it-service-desk-jobs-in-riyadh",
+        note: "First-line Service Desk: user support, hardware/software, remote tools.",
+        warn: null,
+        headline: "Service Desk / First-line Support — 8+ years · TeamViewer & AnyDesk · Windows hardware/software · End-user support",
+        cv: [
+          "Headline: Service Desk / First-line Support.",
+          "Add numbers where honest (daily users, devices, remote sessions).",
+          "Skills line near top: TeamViewer, AnyDesk.",
+          "One achievement line on first-contact resolution / customer satisfaction."
+        ],
+        gaps: ["SLA / P1–P4 vocabulary", "AD password-reset lab (Azure AD free tenant)"]
+      },
+      {
+        id: "sa-helpdesk",
+        title: "IT Support / Helpdesk",
+        company: "Board search · Riyadh",
+        country: "SA",
+        city: "Riyadh, Saudi Arabia",
+        work: "onsite",
+        tier: 1,
+        fit: 90,
+        salary: null,
+        url: "https://www.glassdoor.com/Job/saudi-arabia-it-support-jobs-SRCH_IL.0,12_IN207_KO13,23.htm",
+        searchUrl: "https://www.bayt.com/en/saudi-arabia/jobs/it-support-jobs/",
+        note: "Remote support + escalation + Help Desk — common Saudi corporate model.",
+        warn: null,
+        headline: "IT Helpdesk — Hardware/software troubleshooting · Remote support · Escalation & documentation",
+        cv: [
+          "Show escalation path (when complex issues were referred).",
+          "Rewrite TechnoLife bullets in Help Desk language.",
+          "Email & document control from Global Surveys as ops discipline."
+        ],
+        gaps: ["Exchange Online basics", "Endpoint security hygiene (AV, updates, phishing)"]
+      },
+      {
+        id: "sa-tech-support",
+        title: "IT Technical Support",
+        company: "Board search · Riyadh",
+        country: "SA",
+        city: "Riyadh, Saudi Arabia",
+        work: "onsite",
+        tier: 1,
+        fit: 91,
+        salary: null,
+        url: "https://www.naukrigulf.com/it-technical-support-jobs-in-riyadh",
+        searchUrl: "https://www.gulftalent.com/saudi-arabia/jobs/it-support",
+        note: "Hardware support, remote access, first-line support, security updates.",
+        warn: null,
+        headline: "IT Technical Support — Hardware · Remote access · First-line support · OS & security updates",
+        cv: [
+          "Lead with hardware support & remote access tools.",
+          "Bullet: applied OS and security updates for client devices (if true).",
+          "Keep degree + GPA visible."
+        ],
+        gaps: ["Patch management concepts", "Optional security fundamentals module"]
+      },
+      {
+        id: "sa-mecca",
+        title: "IT Support Specialist",
+        company: "Board search · Mecca",
+        country: "SA",
+        city: "Mecca, Saudi Arabia",
+        work: "onsite",
+        tier: 2,
+        fit: 85,
+        salary: null,
+        url: "https://www.glassdoor.com/Job/mecca-it-support-jobs-SRCH_IL.0,5_IC2617307_KO6,16.htm",
+        searchUrl: "https://www.bayt.com/en/saudi-arabia/jobs/q/it-support-makkah/",
+        note: "Remote tools + ticketing + desktop. Fewer listings than Riyadh.",
+        warn: null,
+        headline: "IT Support Specialist — Desktop support · Remote tools · Willing to relocate to Mecca",
+        cv: ["Use master CV; state Mecca relocation readiness.", "Highlight remote support for distributed users."],
+        gaps: ["Ticketing systems", "Active Directory fundamentals"]
+      },
+      {
+        id: "desktop-uae",
+        title: "Desktop Support Technician",
+        company: "Board search · UAE",
+        country: "AE",
+        city: "UAE (multiple)",
+        work: "onsite",
+        tier: 1,
+        fit: 94,
+        salary: null,
+        url: "https://ae.indeed.com/jobs?q=Desktop+Support+Technician&l=United+Arab+Emirates",
+        searchUrl: "https://www.bayt.com/en/uae/jobs/desktop-support-jobs/",
+        note: "Pure desktop: imaging, drivers, peripherals, break/fix.",
+        warn: null,
+        headline: "Desktop Support Technician — Windows imaging · Drivers · Printers/scanners · Break/fix",
+        cv: [
+          "Headline: Desktop Support Technician.",
+          "Bullets only about imaging, drivers, peripherals, break/fix.",
+          "Inventory from TechnoLife as asset tracking."
+        ],
+        gaps: ["MDM / Intune awareness (optional)", "Clonezilla / Rufus imaging note"]
+      },
+      {
+        id: "helpdesk-uae",
+        title: "Help Desk Technician / Analyst",
+        company: "Board search · UAE",
+        country: "AE",
+        city: "UAE (multiple)",
+        work: "hybrid",
+        tier: 1,
+        fit: 93,
+        salary: null,
+        url: "https://ae.indeed.com/jobs?q=Help+Desk+Technician&l=United+Arab+Emirates",
+        searchUrl: "https://www.naukrigulf.com/help-desk-jobs-in-uae",
+        note: "Phone/email/chat + remote tools. Hybrid common in Dubai/Abu Dhabi.",
+        warn: null,
+        headline: "Help Desk Analyst — End-user support · Remote tools · Windows & Office · Customer communication",
+        cv: [
+          "Title: Help Desk Analyst.",
+          "Customer communication bullets first.",
+          "Remote tools + Office + Windows troubleshooting."
+        ],
+        gaps: ["ITIL Foundation later", "English phone etiquette practice"]
+      },
+      {
+        id: "service-desk-remote",
+        title: "Remote / Hybrid Service Desk",
+        company: "Board search · Gulf",
+        country: "AE",
+        city: "Remote / Hybrid · Gulf",
+        work: "remote",
+        tier: 2,
+        fit: 80,
+        salary: null,
+        url: "https://www.naukrigulf.com/remote-it-support-jobs",
+        searchUrl: "https://www.naukrigulf.com/remote-support-technical-helpdesk-it-service-desk-jobs",
+        note: "Remote Help Desk exists but is rarer than onsite.",
+        warn: null,
+        headline: "Remote Service Desk — TeamViewer & AnyDesk · Independent ticket handling · Windows end-user support",
+        cv: [
+          "Put remote support via TeamViewer & AnyDesk in the first 3 lines.",
+          "Show independent freelance work (2023–present).",
+          "Cover letter: reliable home setup / internet if asked."
+        ],
+        gaps: ["Enterprise ticketing proof", "Conversational English for remote interviews", "Shift flexibility"]
+      },
+      {
+        id: "field-support",
+        title: "Field Support Engineer",
+        company: "Board search · UAE & KSA",
+        country: "SA",
+        city: "Saudi / UAE",
+        work: "onsite",
+        tier: 2,
+        fit: 86,
+        salary: null,
+        url: "https://www.gulftalent.com/jobs/field-support-engineer",
+        searchUrl: "https://ae.indeed.com/jobs?q=Field+Support+Engineer&l=United+Arab+Emirates",
+        note: "On-site hardware and user support.",
+        warn: null,
+        headline: "Field Support Engineer — On-site hardware · Printers & network share · End-user visits",
+        cv: [
+          "Emphasize on-site visits and hands-on hardware.",
+          "Willingness to travel between sites (only if true).",
+          "Printer/network-share fixes as field tickets."
+        ],
+        gaps: ["Vendor coordination wording", "On-site SLA language"]
+      },
+      {
+        id: "it-technician",
+        title: "IT / Computer Technician",
+        company: "Board search · Gulf",
+        country: "AE",
+        city: "UAE · Oman · Kuwait",
+        work: "onsite",
+        tier: 2,
+        fit: 88,
+        salary: null,
+        url: "https://www.bayt.com/en/uae/jobs/it-technician-jobs/",
+        searchUrl: "https://om.indeed.com/jobs?q=IT+Technician",
+        note: "Hardware-heavy technician roles.",
+        warn: null,
+        headline: "IT Technician — Hardware diagnostics · OS install · Peripherals · Customer support",
+        cv: [
+          "Hardware diagnostics first; OS install second.",
+          "Keep sales advising as a soft skill, not the job title."
+        ],
+        gaps: ["CompTIA A+ unlocks more of these"]
+      },
+      {
+        id: "junior-sysadmin",
+        title: "Junior System Administrator",
+        company: "Board search · Gulf",
+        country: "SA",
+        city: "Saudi Arabia / UAE",
+        work: "onsite",
+        tier: 3,
+        fit: 68,
+        salary: null,
+        url: "https://www.naukrigulf.com/junior-system-administrator-jobs",
+        searchUrl: "https://ae.indeed.com/jobs?q=Junior+System+Administrator&l=United+Arab+Emirates",
+        note: "Stretch role after AD + M365 + Server basics — not first wave of applications.",
+        warn: "Apply after ~4–6 weeks of AD/M365 lab practice.",
+        headline: "Junior System Administrator (aspiring) — Endpoint support · User provisioning assistance · Windows · Home AD lab",
+        cv: [
+          "Reframe support work as endpoint administration & user provisioning assistance.",
+          "List home lab: Windows Server eval + AD users/groups (only if done)."
+        ],
+        gaps: [
+          "Active Directory deeply.",
+          "Windows Server fundamentals.",
+          "Microsoft 365 admin center.",
+          "AZ-900 + AB-900 first."
+        ]
+      },
+      {
+        id: "network-support",
+        title: "Network Support Technician",
+        company: "Board search · Gulf",
+        country: "AE",
+        city: "UAE / Saudi",
+        work: "onsite",
+        tier: 3,
+        fit: 70,
+        salary: null,
+        url: "https://ae.indeed.com/jobs?q=Network+Support+Technician&l=United+Arab+Emirates",
+        searchUrl: "https://www.bayt.com/en/uae/jobs/network-support-jobs/",
+        note: "Uses basic network troubleshooting; needs stronger TCP/IP, DNS, DHCP language.",
+        warn: "Do not claim advanced routing/firewall unless true.",
+        headline: "Network Support Technician — Connectivity · Wi-Fi · Network sharing · TCP/IP basics",
+        cv: [
+          "Lead with network sharing, Wi-Fi, connectivity fixes.",
+          "Stay honest on scope — no advanced routing claims."
+        ],
+        gaps: ["CompTIA Network+", "Packet Tracer / Wireshark basics", "VLAN intro"]
+      },
+      {
+        id: "oman-support",
+        title: "IT Support / Help Desk",
+        company: "Board search · Oman",
+        country: "OM",
+        city: "Muscat, Oman",
+        work: "onsite",
+        tier: 2,
+        fit: 84,
+        salary: null,
+        url: "https://www.bayt.com/en/oman/jobs/it-support-jobs/",
+        searchUrl: "https://www.naukrigulf.com/it-support-jobs-in-oman",
+        note: "Often less crowded than Dubai for support roles.",
+        warn: null,
+        headline: "IT Support / Help Desk — Windows desktop · Remote tools · Arabic & English · Relocation ready",
+        cv: ["Master Help Desk CV; note Oman relocation readiness.", "Arabic + English both listed."],
+        gaps: ["Check visa sponsorship norms", "Interview English still worth practicing"]
+      },
+      {
+        id: "qatar-support",
+        title: "IT Support / Desktop Support",
+        company: "Board / agencies · Qatar",
+        country: "QA",
+        city: "Doha, Qatar",
+        work: "onsite",
+        tier: 2,
+        fit: 78,
+        salary: null,
+        url: "https://www.bayt.com/en/qatar/jobs/it-support-jobs/",
+        searchUrl: "https://www.gulftalent.com/qatar/jobs/it-support",
+        note: "Fewer public listings; many via agencies. Mostly onsite; QID often preferred.",
+        warn: "Check QID / residency preference before heavy investment.",
+        headline: "Desktop / IT Support — Onsite hardware & end-user support · Windows · Peripherals",
+        cv: ["Apply via GulfTalent/Bayt + agencies.", "Stress onsite desktop over remote-only."],
+        gaps: ["Agency outreach", "Confirm residency requirements"]
+      },
+      {
+        id: "kuwait-support",
+        title: "IT Support Specialist",
+        company: "Board search · Kuwait",
+        country: "KW",
+        city: "Kuwait City",
+        work: "onsite",
+        tier: 2,
+        fit: 80,
+        salary: null,
+        url: "https://www.bayt.com/en/kuwait/jobs/it-support-jobs/",
+        searchUrl: "https://www.naukrigulf.com/it-support-jobs-in-kuwait",
+        note: "Onsite Help Desk demand similar to UAE/Saudi profile.",
+        warn: null,
+        headline: "IT Support Specialist — Desktop / Help Desk · Windows · Customer-facing support · Arabic & English",
+        cv: ["Master CV with Desktop/Help Desk headline.", "Customer service + Arabic listed."],
+        gaps: ["Ticketing", "M365 basics"]
+      },
+      {
+        id: "end-user",
+        title: "End User Support Engineer",
+        company: "Board search · Gulf",
+        country: "SA",
+        city: "Saudi / UAE",
+        work: "hybrid",
+        tier: 1,
+        fit: 92,
+        salary: null,
+        url: "https://www.naukrigulf.com/end-user-support-jobs",
+        searchUrl: "https://ae.indeed.com/jobs?q=End+User+Support&l=United+Arab+Emirates",
+        note: "End-user support titles match the experience path closely.",
+        warn: null,
+        headline: "End User Support Engineer — Restoring access · Fixing hardware/software · Training users · Remote tools",
+        cv: [
+          "Headline: End User Support Engineer.",
+          "Start bullets with user outcomes (restored access, fixed printer, trained user).",
+          "Drop developer-sounding skills from the top."
+        ],
+        gaps: ["M365 end-user admin", "Identity basics (Entra ID)"]
+      },
+
+      /* —— Additional Saudi Arabia openings —— */
+      {
+        id: "sa-altawkilat-jeddah",
+        title: "IT Help Desk Support",
+        company: "ALTAWKILAT (via Sabbar)",
+        country: "SA",
+        city: "Jeddah, Saudi Arabia",
+        work: "onsite",
+        tier: 1,
+        fit: 96,
+        salary: null,
+        url: "https://sabbar.com/en/jobs/c-makkah-r-it-help-desk-support/id-ea61b224-a555-4c16-be7f-6eebb7503fdf",
+        searchUrl: "https://www.bayt.com/en/saudi-arabia/jobs/it-help-desk-jobs-in-jeddah/",
+        note: "Windows OS, Office 365, printers/scanners, remote tools, ticket handling, IT asset inventory — ~500 users across sites. Very close skill match.",
+        warn: null,
+        headline: "IT Help Desk Support — Windows & Office 365 · Printers/scanners · Remote tools · Ticket handling · Asset inventory",
+        cv: [
+          "Lead with Windows install/troubleshoot + Microsoft Office / Office 365.",
+          "Bullet: installed and maintained printers, scanners, copiers.",
+          "Name TeamViewer/AnyDesk under remote support.",
+          "Add TechnoLife inventory work as IT asset tracking.",
+          "Mention multi-site / multi-customer support if accurate."
+        ],
+        gaps: ["Formal ticketing habit (prioritize/close tickets)", "Office 365 wording on CV (not only desktop Office)"]
+      },
+      {
+        id: "sa-microland-sd",
+        title: "Engineer – Service Desk",
+        company: "Microland",
+        country: "SA",
+        city: "Riyadh, Saudi Arabia",
+        work: "hybrid",
+        tier: 1,
+        fit: 94,
+        salary: null,
+        url: "https://newgulfcareers.com/job/engineer-service-desk/",
+        searchUrl: "https://www.naukrigulf.com/service-desk-jobs-in-riyadh",
+        note: "Calls/email/chat, ticket classify/prioritize, remote takeover, Windows 10/11, app install, email client, basic networking. Shift work possible.",
+        warn: null,
+        headline: "Service Desk Engineer — First-line tickets · Remote troubleshooting · Windows 10/11 · Email & desktop apps",
+        cv: [
+          "Title: Service Desk / First-line Support Engineer.",
+          "Bullet: logged, classified, prioritized, and closed tickets (use this language even if informal before).",
+          "Remote machine takeover via TeamViewer/AnyDesk.",
+          "Windows versions + software install/uninstall + email client troubleshooting.",
+          "Note willingness for rotational shifts if acceptable."
+        ],
+        gaps: [
+          "ITIL / HDI awareness (listed as desired).",
+          "Disk encryption / wireless config vocabulary.",
+          "Basic cloud awareness (AWS/Azure) as nice-to-have."
+        ]
+      },
+      {
+        id: "sa-napco-dammam",
+        title: "IT Support Officer",
+        company: "Napco National",
+        country: "SA",
+        city: "Dammam, Saudi Arabia",
+        work: "onsite",
+        tier: 1,
+        fit: 93,
+        salary: null,
+        url: "https://sabbar.com/en/jobs/c-dammam-r-it-support-officer/id-29b03caf-2314-49e9-8538-ca1edda6ecf7",
+        searchUrl: "https://www.bayt.com/en/saudi-arabia/jobs/it-support-jobs-in-dammam/",
+        note: "Prepare/configure laptops & desktops, printers/scanners, software install, first-line network/cabling, supplier liaison, onsite + remote.",
+        warn: null,
+        headline: "IT Support Officer — Desktop/laptop imaging · Printers & scanners · Software deploy · First-line network · Onsite & remote",
+        cv: [
+          "Lead with PC/laptop prep and deployment.",
+          "Printer/scanner repair & setup before vendor handoff.",
+          "Software install for new and existing users.",
+          "Physical + remote support across business units.",
+          "Optional: vendor coordination for hardware accessories."
+        ],
+        gaps: ["Basic cabling / network point testing language", "SLA awareness"]
+      },
+      {
+        id: "sa-desktop-riyadh-board",
+        title: "Desktop Support Technician",
+        company: "Board search · Riyadh",
+        country: "SA",
+        city: "Riyadh, Saudi Arabia",
+        work: "onsite",
+        tier: 1,
+        fit: 95,
+        salary: null,
+        url: "https://www.naukrigulf.com/desktop-support-jobs-in-riyadh",
+        searchUrl: "https://www.bayt.com/en/saudi-arabia/jobs/desktop-support-jobs/",
+        note: "Pure desktop break/fix — strongest day-to-day match for the experience certificate.",
+        warn: null,
+        headline: "Desktop Support Technician — Windows imaging · Drivers · Peripherals · Break/fix · Riyadh relocation ready",
+        cv: [
+          "Headline exactly: Desktop Support Technician.",
+          "Bullets only: imaging, drivers, peripherals, onsite fixes.",
+          "Inventory = asset tracking.",
+          "Keep degree + GPA visible for Saudi ATS filters."
+        ],
+        gaps: ["Active Directory basics", "Ticketing tool name on CV"]
+      },
+      {
+        id: "sa-kaizen-jeddah",
+        title: "IT Support Technician",
+        company: "Kaizen Firm",
+        country: "SA",
+        city: "Jeddah, Saudi Arabia",
+        work: "onsite",
+        tier: 1,
+        fit: 91,
+        salary: null,
+        url: "https://sabbar.com/en/jobs/c-makkah-r-information-technology-support-technician/id-d7ec427a-9328-401e-9537-9bef4597d94f",
+        searchUrl: "https://www.bayt.com/en/saudi-arabia/jobs/it-technician-jobs-in-jeddah/",
+        note: "L1/L2 hardware, software, network, peripherals, email/collaboration, workstation setup, ticketing, AD/M365 familiarity preferred.",
+        warn: null,
+        headline: "IT Support Technician — L1/L2 hardware & software · Printers · Network connectivity · Workstation setup",
+        cv: [
+          "First/second-line support for desktops, laptops, printers, email.",
+          "Workstation installation and configuration.",
+          "Helpdesk ticketing / ITSM practices language.",
+          "List M365 and AD only if studying or already familiar."
+        ],
+        gaps: ["Active Directory environments", "Microsoft 365 / collaboration platforms", "ITSM practices"]
+      },
+      {
+        id: "sa-systems-arabia-sd",
+        title: "IT Service Desk Agent",
+        company: "Systems Arabia",
+        country: "SA",
+        city: "Riyadh, Saudi Arabia",
+        work: "remote",
+        tier: 1,
+        fit: 90,
+        salary: null,
+        url: "https://sabbar.com/en/jobs/c-riyadh-r-information-technology-service-desk/id-6c100ea2-0f37-44a8-a9e7-c58ce9847b8e",
+        searchUrl: "https://www.naukrigulf.com/service-desk-jobs-in-riyadh",
+        note: "First-line hardware/software/network, SLA tickets, remote tools, password resets, escalate to L2.",
+        warn: "Saudi nationals are encouraged — confirm eligibility / sponsorship before applying.",
+        headline: "Service Desk Agent — First-line incidents · Remote tools · Password resets · SLA ticket handling",
+        cv: [
+          "Frame freelance work as first-line incident & service request handling.",
+          "Remote diagnosis named (TeamViewer/AnyDesk).",
+          "Account access / password reset wording if any exposure.",
+          "Escalation to L2 when unresolved."
+        ],
+        gaps: ["SLA documentation language", "User account management basics", "Confirm nationality preference"]
+      },
+      {
+        id: "sa-helpdesk-jeddah-board",
+        title: "Help Desk Technician",
+        company: "Board search · Jeddah",
+        country: "SA",
+        city: "Jeddah, Saudi Arabia",
+        work: "onsite",
+        tier: 1,
+        fit: 93,
+        salary: null,
+        url: "https://www.bayt.com/en/saudi-arabia/jobs/help-desk-jobs-in-jeddah/",
+        searchUrl: "https://www.naukrigulf.com/help-desk-jobs-in-jeddah",
+        note: "Jeddah Help Desk demand — end-user, Windows, Office, peripherals.",
+        warn: null,
+        headline: "Help Desk Technician — End-user support · Windows · Office · Peripherals · Arabic & English",
+        cv: [
+          "Customer communication first.",
+          "Remote + onsite mix from TechnoLife/freelance.",
+          "Arabic native + English reading/writing."
+        ],
+        gaps: ["Ticketing systems", "Spoken English phone practice"]
+      },
+      {
+        id: "sa-enduser-jeddah",
+        title: "End User Support",
+        company: "Board search · Jeddah",
+        country: "SA",
+        city: "Jeddah, Saudi Arabia",
+        work: "hybrid",
+        tier: 1,
+        fit: 92,
+        salary: null,
+        url: "https://www.gulftalent.com/saudi-arabia/jobs/title/end-user-support",
+        searchUrl: "https://www.bayt.com/en/saudi-arabia/jobs/end-user-support-jobs/",
+        note: "End-user titles in Jeddah — same profile as desktop/Help Desk.",
+        warn: null,
+        headline: "End User Support — Hardware/software fixes · User training · Remote support · Relocation ready (Jeddah)",
+        cv: [
+          "Bullets start with user outcomes.",
+          "Training/guidance bullets from experience certificate.",
+          "State Jeddah relocation readiness."
+        ],
+        gaps: ["M365 end-user support", "Entra ID / account basics"]
+      },
+      {
+        id: "sa-it-support-dammam-board",
+        title: "IT Support Engineer",
+        company: "Board search · Dammam / Khobar",
+        country: "SA",
+        city: "Dammam / Al Khobar, Saudi Arabia",
+        work: "onsite",
+        tier: 1,
+        fit: 91,
+        salary: null,
+        url: "https://www.bayt.com/en/saudi-arabia/jobs/it-support-jobs-in-dammam/",
+        searchUrl: "https://www.naukrigulf.com/it-support-jobs-in-dammam",
+        note: "Eastern Province onsite support — hardware, software, network basics.",
+        warn: null,
+        headline: "IT Support Engineer — Desktop support · Hardware & software · Eastern Province relocation ready",
+        cv: [
+          "Master IT Support CV; mention Dammam/Khobar readiness.",
+          "Hardware + remote tools high on skills list."
+        ],
+        gaps: ["Local market / visa norms for Eastern Province", "Ticketing"]
+      },
+      {
+        id: "sa-service-desk-analyst-riyadh",
+        title: "Service Desk Analyst",
+        company: "Board search · Riyadh",
+        country: "SA",
+        city: "Riyadh, Saudi Arabia",
+        work: "hybrid",
+        tier: 1,
+        fit: 92,
+        salary: null,
+        url: "https://www.naukrigulf.com/service-desk-analyst-jobs-in-riyadh",
+        searchUrl: "https://www.gulftalent.com/saudi-arabia/jobs/title/service-desk-analyst",
+        note: "Analyst title — tickets, SLAs, remote, first-line resolution.",
+        warn: null,
+        headline: "Service Desk Analyst — Incident management · Remote support · Windows end-user · Documentation",
+        cv: [
+          "Use Service Desk Analyst in headline.",
+          "Document progress / user updates language.",
+          "Global Surveys email/docs as documentation discipline."
+        ],
+        gaps: ["ITIL Foundation later", "P1–P4 priority matrix"]
+      },
+      {
+        id: "sa-tawantech",
+        title: "IT Support Specialist",
+        company: "TAWANTECH",
+        country: "SA",
+        city: "Riyadh, Saudi Arabia",
+        work: "onsite",
+        tier: 2,
+        fit: 84,
+        salary: "Avg. ~SAR 5,000/mo (GulfTalent note)",
+        url: "https://www.gulftalent.com/saudi-arabia/jobs/it-support-specialist-584695",
+        searchUrl: "https://www.gulftalent.com/saudi-arabia/jobs/title/it-support-specialist",
+        note: "Infrastructure/end-user/network/apps; incidents within SLAs; cybersecurity standards. Degree + 3+ years. CCNA/ITIL/Security+/Azure preferred.",
+        warn: null,
+        headline: "IT Support Specialist — End-user & infrastructure support · Incident SLAs · Hardware/software troubleshooting",
+        cv: [
+          "3+ years hands-on technical support (you have more — state 8+).",
+          "Incident resolution within SLA wording.",
+          "Degree in IT Engineering front and center.",
+          "List certs as In progress if enrolled (ITIL / Azure / A+)."
+        ],
+        gaps: [
+          "ITIL or Security+ / Azure cert path.",
+          "Network monitoring basics.",
+          "Cybersecurity standards awareness."
+        ]
+      },
+      {
+        id: "sa-gleeds-l2",
+        title: "2nd Line IT Support Engineer",
+        company: "Gleeds",
+        country: "SA",
+        city: "Riyadh, Saudi Arabia",
+        work: "onsite",
+        tier: 2,
+        fit: 82,
+        salary: null,
+        url: "https://newgulfcareers.com/job/2nd-line-it-support-engineer/",
+        searchUrl: "https://www.naukrigulf.com/2nd-line-support-jobs-in-riyadh",
+        note: "On-site L2: hardware/software/network, printers, AD, Office 365, patches/backups. A+ / MCDST plus. 5+ years support.",
+        warn: "Often wants 3+ years living/working in KSA and transferable Iqama — verify before applying.",
+        headline: "2nd Line IT Support — Onsite troubleshooting · Windows · Printers · Office 365 · Escalation & documentation",
+        cv: [
+          "Emphasize onsite corporate-style support where possible.",
+          "Install/configure systems, printers, peripherals.",
+          "Maintenance: updates, patches, backups (if true).",
+          "Document tickets and escalate complex issues."
+        ],
+        gaps: [
+          "Active Directory + Office 365.",
+          "Mac OS familiarity (they list Windows and Mac).",
+          "Confirm Iqama / KSA residency requirements."
+        ]
+      },
+      {
+        id: "sa-field-riyadh",
+        title: "Field / Deskside Support",
+        company: "Board search · Riyadh",
+        country: "SA",
+        city: "Riyadh, Saudi Arabia",
+        work: "onsite",
+        tier: 2,
+        fit: 88,
+        salary: null,
+        url: "https://www.gulftalent.com/saudi-arabia/jobs/title/desktop-support",
+        searchUrl: "https://www.bayt.com/en/saudi-arabia/jobs/field-support-jobs/",
+        note: "Deskside/field visits — hardware swaps, printers, user sites.",
+        warn: null,
+        headline: "Deskside / Field Support — Onsite hardware · Printers · End-user visits · Break/fix",
+        cv: [
+          "On-site customer/employee visits and hands-on fixes.",
+          "Printer and peripheral field tickets.",
+          "Willingness to move between offices/sites (if true)."
+        ],
+        gaps: ["Vendor coordination", "On-site SLA response language"]
+      },
+      {
+        id: "sa-computer-tech-riyadh",
+        title: "Computer / IT Technician",
+        company: "Board search · Riyadh",
+        country: "SA",
+        city: "Riyadh, Saudi Arabia",
+        work: "onsite",
+        tier: 2,
+        fit: 89,
+        salary: null,
+        url: "https://www.bayt.com/en/saudi-arabia/jobs/it-technician-jobs/",
+        searchUrl: "https://www.naukrigulf.com/it-technician-jobs-in-riyadh",
+        note: "Hardware-heavy technician postings common in Riyadh retail/corporate.",
+        warn: null,
+        headline: "IT Technician — Hardware diagnostics · OS install · Peripherals · Customer-facing support",
+        cv: [
+          "Hardware diagnostics first.",
+          "OS install and driver work second.",
+          "Customer advising as soft skill, not primary title."
+        ],
+        gaps: ["CompTIA A+", "Basic networking cert path"]
+      },
+      {
+        id: "sa-wika-khobar",
+        title: "IT Help Desk / Desktop Support",
+        company: "Board search · Al Khobar (e.g. industrial employers)",
+        country: "SA",
+        city: "Al Khobar, Saudi Arabia",
+        work: "onsite",
+        tier: 2,
+        fit: 87,
+        salary: null,
+        url: "https://www.bayt.com/en/saudi-arabia/jobs/it-help-desk-jobs-in-khobar/",
+        searchUrl: "https://www.naukrigulf.com/it-support-jobs-in-khobar",
+        note: "Eastern Province Help Desk / desktop roles (manufacturing & offices often post here).",
+        warn: null,
+        headline: "IT Help Desk — Desktop support · Hardware/software · Al Khobar / Eastern Province",
+        cv: [
+          "Standard Help Desk CV.",
+          "Relocation to Khobar/Dammam corridor.",
+          "Arabic + English."
+        ],
+        gaps: ["Ticketing", "M365 basics"]
+      },
+      {
+        id: "sa-l1-support-riyadh",
+        title: "L1 Technical Support",
+        company: "Board search · Riyadh",
+        country: "SA",
+        city: "Riyadh, Saudi Arabia",
+        work: "onsite",
+        tier: 1,
+        fit: 94,
+        salary: null,
+        url: "https://www.naukrigulf.com/l1-support-jobs-in-riyadh",
+        searchUrl: "https://www.bayt.com/en/saudi-arabia/jobs/technical-support-jobs/",
+        note: "Explicit L1 roles — password resets, desktop, printers, escalate to L2.",
+        warn: null,
+        headline: "L1 Technical Support — First-line desktop · Peripherals · Remote tools · Escalation to L2",
+        cv: [
+          "Frame all recent work as L1 incident handling.",
+          "Clear escalation path bullet.",
+          "Remote tools named."
+        ],
+        gaps: ["ITSM tool hands-on", "AD password reset practice"]
+      },
+      {
+        id: "sa-tech-support-jeddah-board",
+        title: "Technical Support Specialist",
+        company: "Board search · Jeddah",
+        country: "SA",
+        city: "Jeddah, Saudi Arabia",
+        work: "onsite",
+        tier: 2,
+        fit: 86,
+        salary: null,
+        url: "https://www.bayt.com/en/saudi-arabia/jobs/technical-support-specialist-it-tech-support-jobs-in-jeddah/",
+        searchUrl: "https://www.gulftalent.com/jeddah/jobs/title/technical-support",
+        note: "Jeddah Technical Support Specialist listings — hardware/software/network, sometimes ITSM.",
+        warn: null,
+        headline: "Technical Support Specialist — Hardware/software troubleshooting · Network basics · End-user support",
+        cv: [
+          "Use Technical Support Specialist title.",
+          "Hardware + software + connectivity trio.",
+          "Customer service from store experience."
+        ],
+        gaps: ["ITSM (e.g. ManageEngine) if listed", "Network fundamentals study"]
+      },
+      {
+        id: "sa-infra-support-riyadh",
+        title: "Infrastructure / Systems Support (Junior)",
+        company: "Board search · Riyadh",
+        country: "SA",
+        city: "Riyadh, Saudi Arabia",
+        work: "onsite",
+        tier: 3,
+        fit: 69,
+        salary: null,
+        url: "https://www.naukrigulf.com/infrastructure-support-jobs-in-riyadh",
+        searchUrl: "https://www.gulftalent.com/saudi-arabia/jobs/title/systems-support",
+        note: "Stretch: infrastructure support after AD/Server/M365 basics — not first applications.",
+        warn: "Apply after lab practice on AD and Windows Server.",
+        headline: "Systems / Infrastructure Support (Junior) — Endpoint support · User provisioning assistance · Windows",
+        cv: [
+          "Only after AD/M365 lab work.",
+          "Reframe as endpoint administration assistance.",
+          "List home lab if completed."
+        ],
+        gaps: ["Active Directory", "Windows Server", "AZ-900 / AB-900"]
+      },
+      {
+        id: "sa-marsh-senior",
+        title: "Senior Analyst – IT Support",
+        company: "Marsh McLennan (via GulfTalent)",
+        country: "SA",
+        city: "Riyadh, Saudi Arabia",
+        work: "onsite",
+        tier: 3,
+        fit: 70,
+        salary: null,
+        url: "https://www.gulftalent.com/saudi-arabia/jobs/senior-analyst-it-support-608632",
+        searchUrl: "https://www.naukrigulf.com/senior-it-support-jobs-in-riyadh",
+        note: "Senior onsite end-user support for 100+ users; Windows + Mac; KPIs/SLAs. 7+ years. Strong English.",
+        warn: "Prefers candidates already in KSA; no relocation package; Mac support required — stretch role.",
+        headline: "IT Support Analyst — Onsite enterprise end-user support · Hardware/software · SLA ownership",
+        cv: [
+          "Stress years of hands-on end-user support (8+).",
+          "Onsite diagnosis → resolution → escalation ownership.",
+          "Excellent English communication — practice before applying.",
+          "Do not claim Mac expertise unless true; note willingness to learn."
+        ],
+        gaps: [
+          "macOS support skills.",
+          "Enterprise 100+ user environment language.",
+          "Already-in-KSA preference / no relocation."
+        ]
+      },
+      {
+        id: "sa-network-support-riyadh",
+        title: "Network Support Technician",
+        company: "Board search · Riyadh",
+        country: "SA",
+        city: "Riyadh, Saudi Arabia",
+        work: "onsite",
+        tier: 3,
+        fit: 71,
+        salary: null,
+        url: "https://www.naukrigulf.com/network-support-jobs-in-riyadh",
+        searchUrl: "https://www.bayt.com/en/saudi-arabia/jobs/network-support-jobs/",
+        note: "Uses connectivity troubleshooting; needs stronger DNS/DHCP/TCP-IP job language.",
+        warn: "Do not claim advanced routing/firewall unless true.",
+        headline: "Network Support Technician — Connectivity · Wi-Fi · Network sharing · TCP/IP basics",
+        cv: [
+          "Lead with Wi-Fi, sharing, connectivity fixes.",
+          "Stay honest on routing/firewall scope."
+        ],
+        gaps: ["CompTIA Network+", "DNS/DHCP labs", "Packet Tracer basics"]
+      }
+    ];
+
+    const PREP = [
+      { id: "cv-rewrite", text: "Rewrite CV (modern, ATS-friendly) using the CV text tab" },
+      { id: "cv-8yrs", text: "Lead with 8+ years IT Support — not programming" },
+      { id: "linkedin", text: "Create / update LinkedIn; add URL to CV header" },
+      { id: "no-hobbies", text: "Remove hobbies; add Certifications / Professional development section" },
+      { id: "cert-start", text: "Enroll in Google IT Support or CompTIA A+ (list as In progress)" },
+      { id: "english", text: "Daily 20–30 min spoken English (record: “Tell me about a hard ticket”)" }
+    ];
+
+    const SKILLS = [
+      { id: "ad", prio: "high", label: "Learn", name: "Active Directory & Entra ID basics", desc: "Users, groups, password resets, OUs — asked in most Tier-1 posts.", how: "Microsoft Learn + Windows Server eval ISO home lab (~2 weeks)." },
+      { id: "itsm", prio: "high", label: "Learn", name: "Ticketing / ITSM", desc: "ServiceNow, Jira SM, ManageEngine, Freshservice.", how: "Free Jira or Freshdesk; log 10 sample tickets with priorities." },
+      { id: "m365", prio: "high", label: "Learn", name: "Microsoft 365 basics", desc: "Outlook, Teams, OneDrive, SharePoint, admin overview. MS-900 retired → AB-900 path.", how: "Microsoft Learn M365 modules; schedule AB-900 when ready." },
+      { id: "remote-cv", prio: "high", label: "CV edit", name: "Remote support on the CV", desc: "TeamViewer & AnyDesk are already used — make them visible.", how: "Add 3 bullets naming tools + issue types resolved remotely." },
+      { id: "tcpip", prio: "med", label: "Learn", name: "TCP/IP, DNS, DHCP, VPN vocabulary", desc: "Practice exists; job ads need the words.", how: "Network+ early chapters or Professor Messer videos." },
+      { id: "english-skill", prio: "med", label: "Practice", name: "Spoken English for interviews", desc: "Gulf screens are often English phone/video.", how: "20–30 min daily; record answers to common IT Support questions." },
+      { id: "imaging", prio: "med", label: "Verify", name: "Windows 10/11 deploy & imaging", desc: "Already doing installs — make CV precise (UEFI, drivers, partitions).", how: "Tighten bullets; optional Clonezilla/Rufus note." },
+      { id: "sec", prio: "med", label: "Learn", name: "Endpoint security hygiene", desc: "AV, updates, phishing reporting, basic backup.", how: "Free Microsoft security fundamentals; add one CV bullet." },
+      { id: "server", prio: "low", label: "Later", name: "Windows Server & PowerShell basics", desc: "For Junior SysAdmin later.", how: "After A+/Network+/AZ-900; Get-Process, simple user scripts." },
+      { id: "azure", prio: "low", label: "Later", name: "Azure fundamentals", desc: "Cloud-aware support path.", how: "AZ-900 after Google IT or A+." },
+      { id: "hw", prio: "have", label: "Already have", name: "Hardware, printers, peripherals, customer support", desc: "Move above programming on the CV.", how: "Reorder skills; add volume/outcomes where honest." },
+      { id: "office", prio: "have", label: "Already have", name: "MS Office / Excel & documentation", desc: "WMS + Excel reports + email archiving.", how: "Keep under Technical Skills." }
+    ];
+
+    const CERTS = [
+      { id: "google-it", rank: "Priority 1", name: "Google IT Support Professional Certificate", note: "First credential for Help Desk. Prepares toward CompTIA A+. Coursera; financial aid often available.", url: "https://www.coursera.org/professional-certificates/google-it-support", alt: "https://grow.google/certificates/it-support/" },
+      { id: "a-plus", rank: "Priority 1", name: "CompTIA A+ (Core 1 & 2 · V15)", note: "Standard for IT Support / Help Desk. Exams 220-1201 & 220-1202.", url: "https://www.comptia.org/en/certifications/a/core-1-and-2-v15/" },
+      { id: "net-plus", rank: "Priority 2", name: "CompTIA Network+", note: "After A+ or with networking exposure. Helps TCP/IP, DNS, DHCP posts.", url: "https://www.comptia.org/en/certifications/network/" },
+      { id: "az900", rank: "Priority 2", name: "Azure Fundamentals (AZ-900)", note: "Still active. Free Microsoft Learn path.", url: "https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/" },
+      { id: "ab900", rank: "Priority 2", name: "AB-900 — Copilot & Agent Admin Fundamentals", note: "MS-900 retired 31 Mar 2026. AB-900 is the current M365 fundamentals-style exam.", url: "https://learn.microsoft.com/en-us/credentials/certifications/copilot-and-agent-administration-fundamentals/" },
+      { id: "itil", rank: "Priority 3", name: "ITIL 4 Foundation", note: "Useful for Service Desk Analyst wording (incident / problem / change).", url: "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-4-foundation-2582" },
+      { id: "md102", rank: "Priority 3", name: "MD-102 Endpoint Administrator (later)", note: "After a support job + AD/M365 hands-on.", url: "https://learn.microsoft.com/en-us/credentials/certifications/endpoint-administrator/" }
+    ];
+
+    const SEARCH_TERMS = [
+      "IT Support Engineer", "IT Support Specialist", "IT Help Desk", "Help Desk Technician",
+      "Help Desk Analyst", "Technical Support Specialist", "Technical Support Engineer",
+      "Desktop Support Engineer", "Desktop Support Technician", "End User Support",
+      "Service Desk Analyst", "Service Desk Engineer", "IT Technician", "Computer Technician",
+      "Hardware Support Engineer", "Field Support Engineer", "System Support Engineer",
+      "Systems Support Specialist", "IT Administrator", "Junior System Administrator",
+      "Network Support Technician", "Infrastructure Support"
+    ];
+
+    const CV_SECTIONS = [
+      {
+        id: "summary",
+        title: "Professional summary",
+        text: "IT Support Specialist with 8+ years of experience providing desktop support, hardware and software troubleshooting, customer service, and remote technical support. Experienced in Windows environments, networking fundamentals, peripheral configuration, and end-user training. Seeking an IT Support, Help Desk, or Desktop Support position."
+      },
+      {
+        id: "skills",
+        title: "Core technical skills",
+        text: "Windows 10/11 · OS installation & imaging · Hardware troubleshooting · Printers & scanners · Drivers · Microsoft Office / Excel · Remote support (TeamViewer, AnyDesk) · TCP/IP basics · Network sharing · Email support · Inventory & documentation · Customer service"
+      },
+      {
+        id: "skills-later",
+        title: "Add after learning",
+        text: "Active Directory · Microsoft 365 admin basics · Ticketing (ServiceNow / Jira / ManageEngine) · DHCP / DNS"
+      },
+      {
+        id: "exp",
+        title: "Experience bullets (base)",
+        text: `IT Specialist / Technical Support — TechnoLife Store (Jun 2018 – Feb 2023+)
+• Diagnosed hardware and software issues for customers
+• Installed and configured Windows operating systems and applications
+• Set up printers, scanners, and peripherals; resolved driver issues
+• Maintained inventory of technical hardware and equipment
+• Advised customers on technical requirements and product choices
+
+Technical Support — Freelance / task-based (Mar 2023 – Present)
+• Provided remote maintenance via TeamViewer and AnyDesk
+• Installed and upgraded software per customer requirements
+• Resolved driver issues and configured network sharing for peripherals
+• Guided end users to resolve simple issues independently
+• Trainee work with Consultant Eng. Haitham Tamer (Engineers Syndicate qualification path)
+
+Operations Coordinator — Global Surveys LLC (Nov 2016 – Dec 2017)
+• Coordinated W.H.O. warehouse operations activities
+• Maintained accurate WMS data entry
+• Built Excel operational and stock reports
+• Checked, sent, and archived operations documents via email
+
+IT Help Desk — LICOTEC (Sep 2014 – Oct 2016)
+• Prepared and managed email; supported Microsoft Office
+• Installed OS and applications; set up printers, scanners, webcams, microphones
+• Provided hardware and software support to employees`
+      },
+      {
+        id: "edu",
+        title: "Education",
+        text: "B.Sc. Information Technology Engineering — University of Kalamoon (2009–2014) · GPA 3.4/4.0"
+      },
+      {
+        id: "remove",
+        title: "Remove / de-emphasize",
+        text: "• Hobbies (football, TV) → replace with certifications\n• Programming (C#, Python) at the top → move to Additional if kept\n• Vague “Technical Support” lines → always add tools, volume, outcomes"
+      }
+    ];
+
+    const flag = { SA: "🇸🇦", AE: "🇦🇪", OM: "🇴🇲", QA: "🇶🇦", KW: "🇰🇼" };
+    const countryName = { SA: "Saudi Arabia", AE: "UAE", OM: "Oman", QA: "Qatar", KW: "Kuwait" };
+
+    // Tabs
+    document.querySelectorAll(".tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        tab.classList.add("active");
+        document.getElementById(tab.dataset.panel).classList.add("active");
+      });
+    });
+
+    function jobStatus(id) {
+      return store.jobs[id] || "todo";
+    }
+
+    function setJobStatus(id, status) {
+      if (status === "todo") delete store.jobs[id];
+      else store.jobs[id] = status;
+      saveStore(store);
+      updateStats();
+      renderJobs();
+    }
+
+    function updateStats() {
+      document.getElementById("statJobs").textContent = JOBS.length;
+      document.getElementById("statApplied").textContent = Object.values(store.jobs).filter((s) => s === "applied").length;
+      document.getElementById("statSkills").textContent = Object.values(store.skills).filter(Boolean).length;
+      document.getElementById("statCerts").textContent = Object.values(store.certs).filter(Boolean).length;
+    }
+
+    let activeFilter = "all";
+    const grid = document.getElementById("jobsGrid");
+    const empty = document.getElementById("jobsEmpty");
+
+    function tierClass(t) {
+      return t === 1 ? "tier1" : t === 2 ? "tier2" : "tier3";
+    }
+    function workClass(w) {
+      return w === "remote" ? "remote" : w === "hybrid" ? "hybrid" : "onsite";
+    }
+
+    function renderJobs() {
+      const q = (document.getElementById("jobSearch").value || "").toLowerCase().trim();
+      const list = JOBS.filter((j) => {
+        const st = jobStatus(j.id);
+        if (activeFilter === "todo" && st !== "todo") return false;
+        if (activeFilter === "applied" && st !== "applied") return false;
+        if (activeFilter === "tier1" && j.tier !== 1) return false;
+        if (activeFilter === "remote" && j.work !== "remote" && j.work !== "hybrid") return false;
+        if (["SA", "AE", "OM", "QA", "KW"].includes(activeFilter) && j.country !== activeFilter) return false;
+        if (q) {
+          const blob = `${j.title} ${j.company} ${j.city} ${j.note} ${j.cv.join(" ")} ${j.gaps.join(" ")}`.toLowerCase();
+          if (!blob.includes(q)) return false;
+        }
+        return true;
+      }).sort((a, b) => {
+        const sa = jobStatus(a.id);
+        const sb = jobStatus(b.id);
+        if (sa === "skipped" && sb !== "skipped") return 1;
+        if (sb === "skipped" && sa !== "skipped") return -1;
+        return b.fit - a.fit;
+      });
+
+      empty.hidden = list.length > 0;
+      grid.innerHTML = list
+        .map((j) => {
+          const st = jobStatus(j.id);
+          const statusTag =
+            st === "applied"
+              ? `<span class="tag status-applied">Applied</span>`
+              : st === "skipped"
+              ? `<span class="tag status-skipped">Skipped</span>`
+              : "";
+          const cvText = [`HEADLINE\n${j.headline}`, "", "CV TWEAKS", ...j.cv.map((c) => "• " + c), "", "SKILLS TO CHECK", ...j.gaps.map((g) => "• " + g)].join("\n");
+          return `
+        <details class="job glass ${st === "applied" ? "is-applied" : ""} ${st === "skipped" ? "is-skipped" : ""}" data-id="${j.id}">
+          <summary class="job-head">
+            <div>
+              <div class="job-title">${j.title}</div>
+              <div class="job-company">${j.company}</div>
+              <div class="job-tags">
+                <span class="tag ${tierClass(j.tier)}">Fit tier ${j.tier}</span>
+                <span class="tag ${workClass(j.work)}">${j.work}</span>
+                <span class="tag">${flag[j.country]} ${j.city}</span>
+                ${statusTag}
+              </div>
+            </div>
+            <div class="job-side">
+              <div class="fit">${j.fit}%<small>fit</small></div>
+              <div class="chev">⌄</div>
+            </div>
+          </summary>
+          <div class="job-body">
+            ${j.salary ? `<p class="salary" style="margin-bottom:8px;">${j.salary}</p>` : ""}
+            ${j.warn ? `<div class="warn-note">${j.warn}</div>` : ""}
+            <p style="color:var(--text-muted);font-size:0.88rem;margin-bottom:12px;">${j.note}</p>
+            <div class="cols">
+              <div class="block">
+                <h4>CV tweaks <button type="button" class="btn btn-ghost btn-sm" data-copy="${encodeURIComponent(j.cv.map((c) => "• " + c).join("\n"))}">Copy</button></h4>
+                <ul>${j.cv.map((c) => `<li>${c}</li>`).join("")}</ul>
+              </div>
+              <div class="block">
+                <h4>Check / learn</h4>
+                <ul>${j.gaps.map((g) => `<li>${g}</li>`).join("")}</ul>
+              </div>
+              <div class="cv-box">
+                <h4>Headline for this application <button type="button" class="btn btn-ghost btn-sm" data-copy="${encodeURIComponent(j.headline)}">Copy</button></h4>
+                <p>${j.headline}</p>
+              </div>
+            </div>
+            <div class="actions">
+              <a class="btn btn-primary" href="${j.url}" target="_blank" rel="noopener">Open listing</a>
+              <a class="btn btn-ghost" href="${j.searchUrl}" target="_blank" rel="noopener">Similar search</a>
+              <button type="button" class="btn btn-ghost" data-copy-all="${encodeURIComponent(cvText)}">Copy all tweaks</button>
+              <button type="button" class="btn ${st === "applied" ? "btn-primary" : "btn-ghost"}" data-status="applied" data-job="${j.id}">${st === "applied" ? "✓ Applied" : "Mark applied"}</button>
+              <button type="button" class="btn btn-ghost" data-status="skipped" data-job="${j.id}">${st === "skipped" ? "Undo skip" : "Skip"}</button>
+              ${st !== "todo" ? `<button type="button" class="btn btn-ghost" data-status="todo" data-job="${j.id}">Reset</button>` : ""}
+            </div>
+          </div>
+        </details>`;
+        })
+        .join("");
+    }
+
+    grid.addEventListener("click", (e) => {
+      const t = e.target.closest("[data-copy], [data-copy-all], [data-status]");
+      if (!t) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (t.dataset.copy) copyText(decodeURIComponent(t.dataset.copy));
+      if (t.dataset.copyAll) copyText(decodeURIComponent(t.dataset.copyAll));
+      if (t.dataset.status) {
+        const id = t.dataset.job;
+        const next = t.dataset.status;
+        if (next === "skipped" && jobStatus(id) === "skipped") setJobStatus(id, "todo");
+        else setJobStatus(id, next);
+      }
+    });
+
+    document.querySelectorAll("#jobFilters .filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#jobFilters .filter-btn").forEach((b) => b.classList.remove("on"));
+        btn.classList.add("on");
+        activeFilter = btn.dataset.filter;
+        renderJobs();
+      });
+    });
+    document.getElementById("jobSearch").addEventListener("input", renderJobs);
+
+    // Prep checklist
+    document.getElementById("prepChecks").innerHTML = PREP.map(
+      (p) => `
+      <label class="check-row" style="margin-bottom:8px;">
+        <input type="checkbox" data-prep="${p.id}" ${store.prep[p.id] ? "checked" : ""} />
+        <span style="font-size:0.88rem;color:var(--text-muted);">${p.text}</span>
+      </label>`
+    ).join("");
+    document.getElementById("prepChecks").addEventListener("change", (e) => {
+      const id = e.target.dataset.prep;
+      if (!id) return;
+      store.prep[id] = e.target.checked;
+      saveStore(store);
+    });
+
+    // Skills
+    document.getElementById("skillsGrid").innerHTML = SKILLS.map(
+      (s) => `
+      <article class="check-card glass ${store.skills[s.id] ? "done" : ""}">
+        <span class="prio ${s.prio}">${s.label}</span>
+        <label class="check-row">
+          <input type="checkbox" data-skill="${s.id}" ${store.skills[s.id] ? "checked" : ""} />
+          <div>
+            <h3>${s.name}</h3>
+            <p>${s.desc}</p>
+          </div>
+        </label>
+        <div class="how">${s.how}</div>
+      </article>`
+    ).join("");
+    document.getElementById("skillsGrid").addEventListener("change", (e) => {
+      const id = e.target.dataset.skill;
+      if (!id) return;
+      store.skills[id] = e.target.checked;
+      saveStore(store);
+      e.target.closest(".check-card").classList.toggle("done", e.target.checked);
+      updateStats();
+    });
+
+    // Certs
+    document.getElementById("certsGrid").innerHTML = CERTS.map(
+      (c) => `
+      <article class="cert glass ${store.certs[c.id] ? "done" : ""}">
+        <div class="cert-rank">${c.rank}</div>
+        <label class="check-row">
+          <input type="checkbox" data-cert="${c.id}" ${store.certs[c.id] ? "checked" : ""} />
+          <h3>${c.name}</h3>
+        </label>
+        <p>${c.note}</p>
+        <div class="note">Once enrolled, add “In progress” on the CV immediately.</div>
+        <div class="actions">
+          <a class="btn btn-primary" href="${c.url}" target="_blank" rel="noopener">Official page</a>
+          ${c.alt ? `<a class="btn btn-ghost" href="${c.alt}" target="_blank" rel="noopener">Alt link</a>` : ""}
+        </div>
+      </article>`
+    ).join("");
+    document.getElementById("certsGrid").addEventListener("change", (e) => {
+      const id = e.target.dataset.cert;
+      if (!id) return;
+      store.certs[id] = e.target.checked;
+      saveStore(store);
+      e.target.closest(".cert").classList.toggle("done", e.target.checked);
+      updateStats();
+    });
+
+    // CV sections
+    document.getElementById("cvRoot").innerHTML = `
+      <div style="margin-bottom:16px;">
+        <p style="color:var(--text-muted);font-size:0.88rem;">Header: Ammar Hamada · Lattakia, Syria · +963 932 947 151 · ammar_hamada@icloud.com · LinkedIn: [add]</p>
+      </div>
+      ${CV_SECTIONS.map(
+        (s) => `
+        <div class="cv-block">
+          <div class="block">
+            <h4>${s.title} <button type="button" class="btn btn-ghost btn-sm" data-cvcopy="${encodeURIComponent(s.text)}">Copy</button></h4>
+            <pre style="white-space:pre-wrap;font-family:var(--font);font-size:0.86rem;color:var(--text-muted);margin:0;">${s.text.replace(/</g, "&lt;")}</pre>
+          </div>
+        </div>`
+      ).join("")}
+    `;
+    document.getElementById("cvRoot").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-cvcopy]");
+      if (b) copyText(decodeURIComponent(b.dataset.cvcopy));
+    });
+
+    // Search keywords
+    document.getElementById("searchKeywords").innerHTML = SEARCH_TERMS.map(
+      (t) => `<button type="button" data-kw="${encodeURIComponent(t)}">${t}</button>`
+    ).join("");
+    document.getElementById("searchKeywords").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-kw]");
+      if (b) copyText(decodeURIComponent(b.dataset.kw));
+    });
+
+    updateStats();
+    renderJobs();
+  </script>
+</body>
+</html>
